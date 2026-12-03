@@ -1,0 +1,4 @@
+service,total_events,error_events,avg_duration_ms
+api,9,2,224.44
+worker,6,2,408.33
+database,5,2,530.0
