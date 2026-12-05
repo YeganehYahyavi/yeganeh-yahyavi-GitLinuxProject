@@ -195,3 +195,8 @@ This is an educational assignment project.
 AUTHOR
 
 Created as part of Data Engineering course assignment.
+
+## Running Tests
+```bash
+pytest tests/ -v
+
