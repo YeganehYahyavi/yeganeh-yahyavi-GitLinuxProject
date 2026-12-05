@@ -137,4 +137,32 @@ For a directory, the same three bits take on different meanings. The r bit allow
 
 The w bit on a directory is what controls whether a user can delete or rename files inside it, regardless of the permissions on those files themselves. A file owned by root inside a directory you own and have w on can still be deleted by you, because deletion is a directory operation, not a file operation.
 
+## Understanding HEAD, git revert, and git reset
 
+**HEAD** is a pointer to the currently checked-out commit — usually the tip of
+the active branch. `git status` shows whether HEAD is clean or has pending
+changes; `git log` shows what commit it points to.
+
+### git revert vs git reset
+
+| | revert | reset |
+|---|---|---|
+| What it does | Creates a new commit that undoes a previous one | Moves HEAD (and branch pointer) backward |
+| History | Preserved | Rewritten |
+| Safe on pushed commits | Yes |  No |
+
+**Safe rollback with revert:**
+```bash
+git log --oneline          # find the commit-id to undo
+git revert <commit-id>     # a new "undo" commit is created
+git log --oneline          # new commit appears at the top
+
+## Why git commit --amend Changes the Hash
+
+A commit's SHA-1 hash is derived from its content, timestamp, parent hash,
+and message. Changing any of these — even just the message — produces a
+completely new hash. `--amend` replaces the last commit with a new object;
+the old one is discarded.
+
+**Never amend a commit that has already been pushed** — remote history and
+collaborators' histories will diverge.
